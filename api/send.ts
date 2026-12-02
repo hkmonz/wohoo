@@ -112,7 +112,7 @@ export default async function handler(
 
   try {
     await transporter.sendMail({
-      from: `"WooHoo Website" <${from}>`,
+      from: `"SmartBeings Website" <${from}>`,
       to,
       replyTo: data.email,
       subject: `Book a Demo request from ${data.name}`,
