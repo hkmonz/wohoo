@@ -289,16 +289,16 @@ export const blogs: Blog[] = [
       },
     ],
   },
-  {
-    slug: "ai-powered-hotelai-copilot-for-smarter-hotel-operations",
-    metaTitle: "AI-Powered HotelAI Copilot for Hotels: Smarter Hotel Operations",
+{
+    slug: "ai-coplot-for-hotels-smarter-hotel-operations",
+    metaTitle: "AI Copilot for Hotels: Smarter Hotel Operations",    
     metaDescription:
       "Discover how an AI Copilot for Hotels connects systems, automates workflows and improves guest experiences through intelligent hotel operations.",
     title: "AI Copilot for Hotels: transforming hotel operations with intelligent automation",
     excerpt:
       "Discover how an AI Copilot for Hotels connects systems, automates workflows and improves guest experiences through intelligent hotel operations.",
     category: "Hospitality",
-    date: "December 17, 2026",
+    date: "December 10, 2026",
     readTime: "5 min read",
     featuredImage: blog3Featured,
     content: [
