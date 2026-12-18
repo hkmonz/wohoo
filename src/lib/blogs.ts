@@ -304,12 +304,12 @@ export const blogs: Blog[] = [
     content: [
       {
         type: "paragraph",
-        text: "Hotels are turning to artificial intelligence to make their operations run more smoothly, give guests a better stay and base their decisions on firmer numbers. With an AI Copilot for Hotels, staff get an assistant that understands a plain-language request, tracks down the information behind it, digs into operational data and handles the routine tasks that eat up the day. No more hopping between dashboards, platforms and reports. A team member simply asks a question and the answer comes back, since the connected systems do the searching behind the scenes. And the time that frees up can go where it matters most: to the guest standing at the front desk.",
+        text: `Hotels are turning to artificial intelligence to make their operations run more smoothly, give guests a better stay and base their decisions on firmer numbers. With an <a href="https://smartbeings.com">AI Copilot for Hotels</a>, staff get an assistant that understands a plain-language request, tracks down the information behind it, digs into operational data and handles the routine tasks that eat up the day. No more hopping between dashboards, platforms and reports. A team member simply asks a question and the answer comes back, since the connected systems do the searching behind the scenes. And the time that frees up can go where it matters most: to the guest standing at the front desk.`,
       },
       { type: "heading", text: "What is an AI Copilot for Hotels?" },
       {
         type: "paragraph",
-        text: "It's an assistant designed to help hotel staff with day-to-day operational information, routine tasks and the decisions that come with running a property. Using artificial intelligence, natural language processing and connections to hotel systems, it works out what someone is asking and gives back an answer they can use.Say a hotel manager wants to know How many rooms are available for tonight? or How many room service requests are still pending? They just type it in. The copilot pulls the numbers from the connected platforms and lays them out so they're easy to take in at a glance, which means the manager doesn't have to open each system and check by hand.",
+        text: `It's an assistant designed to help hotel staff with day-to-day operational information, routine tasks and the decisions that come with running a property. Using <a href="https://www.infor.com/industries/hospitality/ai-in-hospitality">artificial intelligence, natural language processing and connections to hotel systems</a>, it works out what someone is asking and gives back an answer they can use.Say a hotel manager wants to know How many rooms are available for tonight? or How many room service requests are still pending? They just type it in. The copilot pulls the numbers from the connected platforms and lays them out so they're easy to take in at a glance, which means the manager doesn't have to open each system and check by hand.`,
       },
       { type: "heading", text: "Simplifying hotel operations through AI" },
       {
@@ -341,11 +341,11 @@ export const blogs: Blog[] = [
       },
       {
         type: "paragraph",
-        text: "An integrated AI layer pulls them closer together. If a guest asks the in-room assistant for extra towels, the request can go straight to housekeeping. If they order dinner to the room, it can be sent to the POS, with the charge posted through the property management platform.",
+        text: `An <a href="https://www.infor.com/industries/hospitality/agentic-ai-for-hospitality">integrated AI layer</a> pulls them closer together. If a guest asks the in-room assistant for extra towels, the request can go straight to housekeeping. If they order dinner to the room, it can be sent to the POS, with the charge posted through the property management platform.`,
       },
       {
         type: "paragraph",
-        text: "Agentic AI goes a step further by actually doing the work. AI agents can carry out supported actions across the connected systems, staying within the permissions and workflows the hotel has set up.",
+        text: `<a href="https://www.infor.com/industries/hospitality/agentic-ai-for-hospitality">Agentic AI</a> goes a step further by actually doing the work. AI agents can carry out supported actions across the connected systems, staying within the permissions and workflows the hotel has set up.`,
       },
       { type: "image", src: blog3Inline, alt: " WooHoo X-Series hotel automation device enabling guests to request housekeeping, fresh towels, toiletries, and room amenities through a smart touchscreen" },
 
@@ -356,7 +356,7 @@ export const blogs: Blog[] = [
       },
        {
         type: "paragraph",
-        text: "SmartBeings' WooHoo X-Series brings voice and touch together in a single in-room device. It comes with JBL by Harman audio and a 7-inch touch display, plus more than 50 hospitality integrations that link guests to hotel services and room controls. There's also an AI Recommendation Engine, which lets hotels put the right services and offers in front of guests at the right moment and, in turn, open up new ancillary revenue.",
+        text: `<a href="https://smartbeings.com/x-series">SmartBeings' WooHoo X-Series</a> brings voice and touch together in a single in-room device. It comes with JBL by Harman audio and a 7-inch touch display, plus more than 50 hospitality integrations that link guests to hotel services and room controls. There's also an AI Recommendation Engine, which lets hotels put the right services and offers in front of guests at the right moment and, in turn, open up new ancillary revenue.`,
       },
       { type: "heading", text: "Supporting hotel staff without replacing human hospitality" },
       {

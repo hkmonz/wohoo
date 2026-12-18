@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { getBlogBySlug, getRelatedBlogs } from "../../lib/blogs";
 import type { BlogBlock } from "../../lib/blogs";
@@ -51,6 +51,95 @@ function FaqList({ items }: { items: { question: string; answer: string }[] }) {
   );
 }
 
+const paragraphLinkClassName =
+  "font-medium text-[#6B5FEF] underline decoration-[#6B5FEF]/40 underline-offset-4 transition-colors hover:text-[#5445c1] hover:decoration-[#5445c1]";
+
+/**
+ * Renders paragraph text with links parsed out.
+ * Supports: [label](url), <a href="url">label</a>, and bare URLs.
+ * Only used for "paragraph" blocks.
+ */
+function renderParagraphText(text: string): ReactNode[] {
+  const pattern =
+    /<a\s[^>]*href=(["'])(.*?)\1[^>]*>(.*?)<\/a>|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>"')\]]+|www\.[^\s<>"')\]]+)/gi;
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  const pushLink = (href: string, label: string) => {
+    const normalizedHref = href.startsWith("www.")
+      ? `https://${href}`
+      : href;
+
+    if (href.startsWith("/")) {
+      nodes.push(
+        <Link
+          key={key++}
+          to={normalizedHref}
+          className={paragraphLinkClassName}
+        >
+          {label}
+        </Link>
+      );
+      return;
+    }
+
+    if (href.startsWith("#")) {
+      nodes.push(
+        <a key={key++} href={normalizedHref} className={paragraphLinkClassName}>
+          {label}
+        </a>
+      );
+      return;
+    }
+
+    nodes.push(
+      <a
+        key={key++}
+        href={normalizedHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={paragraphLinkClassName}
+      >
+        {label}
+      </a>
+    );
+  };
+
+  while ((match = pattern.exec(text)) !== null) {
+    const [full, , htmlHref, htmlLabel, mdLabel, mdHref, bareUrl] = match;
+
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+
+    if (htmlHref !== undefined) {
+      const label = (htmlLabel ?? "").replace(/<[^>]+>/g, "");
+      pushLink(htmlHref, label || htmlHref);
+    } else if (mdLabel !== undefined) {
+      pushLink(mdHref, mdLabel);
+    } else if (bareUrl) {
+      let url = bareUrl;
+      let trailing = "";
+      while (url.length > 0 && /[.,;:!?]$/.test(url)) {
+        trailing = url.slice(-1) + trailing;
+        url = url.slice(0, -1);
+      }
+      pushLink(url, url);
+      if (trailing) nodes.push(trailing);
+    }
+
+    lastIndex = match.index + full.length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+}
+
 function renderBlock(block: BlogBlock, index: number) {
   switch (block.type) {
     case "heading":
@@ -69,7 +158,7 @@ function renderBlock(block: BlogBlock, index: number) {
           key={index}
           className="mb-5 text-[15px] sm:text-base lg:text-[17px] leading-[1.8] text-[#616161]"
         >
-          {block.text}
+          {renderParagraphText(block.text)}
         </p>
       );
 
